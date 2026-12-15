@@ -25,7 +25,7 @@ global:
   enablePrometheus: true
   routeType: "passthrough" # passthrough | reencrypt
   customPluginImageName: ""
-  pluginImageName: "cp.icr.io/cp/ibm-workload-automation-plugins:10.2.8.00.20260727"
+  pluginImageName: "cp.icr.io/cp/ibm-workload-automation-plugins:10.2.9.00.20261204"
   configPlugins: ""
   
   customLabels:
@@ -48,7 +48,7 @@ supplementalGroupId: null
 
 image:
   repository: "cp.icr.io/cp/ibm-workload-automation-ddm"
-  tag: "10.2.8.00.20260727"
+  tag: "10.2.9.00.20261204"
   pullPolicy: "Always"
 
 ddm:
