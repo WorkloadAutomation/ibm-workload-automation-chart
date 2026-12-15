@@ -10,11 +10,12 @@ global:
 replicaCount: 1
 image:
   repository: cp.icr.io/cp/ibm-workload-automation-fileproxy
-  tag: 10.2.8.00.20260727
+  tag: 10.2.9.00.20261204
   pullPolicy: Always
 nameOverride: ""
 fullnameOverride: ""
 pwdSecretName: wa-pwd-secret-fp
+serviceAppProtocol: HTTPS
 fileProxy:
   certSecretName: wa-fileproxy-cert
   useCustomizedCert: false

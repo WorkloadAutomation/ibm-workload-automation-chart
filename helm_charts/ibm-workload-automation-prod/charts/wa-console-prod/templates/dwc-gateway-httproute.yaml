@@ -8,7 +8,7 @@
 ####################################################################
 {{- include "wa.init" (list . "waconsole") }}
 {{- $fullName := include "wa.fullName" . }}
-{{- $dwcServiceName := include "wa.fullName" . }}
+{{- $dwcServiceName := include "waDwc.ServiceName" . }}
 apiVersion: gateway.networking.k8s.io/v1
 kind: HTTPRoute
 metadata:

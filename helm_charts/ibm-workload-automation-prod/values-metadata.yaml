@@ -118,6 +118,46 @@ waserver:
       description: "Supplemental group id of the user"
       type: "string"
       required: false      
+  serviceAppProtocol:
+    __metadata:
+      label: "Service appProtocol for HTTPS ports"
+      description: "Sets spec.ports[].appProtocol on HTTPS Service ports (for example HTTPS for Gateway API and load balancer backend TLS recognition)"
+      type: "string"
+      required: false
+  gkeHealthCheckPolicy:
+    __metadata:
+      label: "GKE HealthCheckPolicy for Server"
+      description: "Optional GKE HealthCheckPolicy resource for waserver Service"
+    enabled:
+      __metadata:
+        label: "Enable Server HealthCheckPolicy"
+        description: "Creates HealthCheckPolicy for waserver when Gateway API exposure is used"
+        type: "boolean"
+        required: false
+    checkIntervalSec:
+      __metadata:
+        label: "Server health check interval (seconds)"
+        description: "Interval between HTTPS health checks for waserver"
+        type: "number"
+        required: false
+    timeoutSec:
+      __metadata:
+        label: "Server health check timeout (seconds)"
+        description: "Timeout for HTTPS health checks for waserver"
+        type: "number"
+        required: false
+    logEnabled:
+      __metadata:
+        label: "Enable server health check logs"
+        description: "Enables logging in HealthCheckPolicy logConfig for waserver"
+        type: "boolean"
+        required: false
+    requestPath:
+      __metadata:
+        label: "Waserver health check request path"
+        description: "HTTPS request path used by HealthCheckPolicy for waserver"
+        type: "string"
+        required: false
   ## Input parameters configuration metadata SERVER
   server:
     company: 
@@ -466,6 +506,52 @@ waconsole:
       description: "Supplemental group id of the user"
       type: "string"
       required: false        
+  serviceAppProtocol:
+    __metadata:
+      label: "Service appProtocol for HTTPS ports"
+      description: "Sets spec.ports[].appProtocol on HTTPS Service ports (for example HTTPS for Gateway API and load balancer backend TLS recognition)"
+      type: "string"
+      required: false
+  gkeHealthCheckPolicy:
+    __metadata:
+      label: "GKE HealthCheckPolicy for Console"
+      description: "Optional GKE HealthCheckPolicy resource for waconsole Service"
+    enabled:
+      __metadata:
+        label: "Enable Console HealthCheckPolicy"
+        description: "Creates HealthCheckPolicy for waconsole when Gateway API exposure is used"
+        type: "boolean"
+        required: false
+    port:
+      __metadata:
+        label: "Console HTTPS health check port"
+        description: "Port used by GKE to probe console Pods"
+        type: "number"
+        required: false
+    checkIntervalSec:
+      __metadata:
+        label: "Console health check interval (seconds)"
+        description: "Interval between HTTPS health checks for waconsole"
+        type: "number"
+        required: false
+    timeoutSec:
+      __metadata:
+        label: "Console health check timeout (seconds)"
+        description: "Timeout for HTTPS health checks for waconsole"
+        type: "number"
+        required: false
+    logEnabled:
+      __metadata:
+        label: "Enable console health check logs"
+        description: "Enables logging in HealthCheckPolicy logConfig for waconsole"
+        type: "boolean"
+        required: false
+    requestPath:
+      __metadata:
+        label: "Waconsole health check request path"
+        description: "HTTPS request path used by HealthCheckPolicy for waconsole"
+        type: "string"
+        required: false
   ## Input parameters configuration metadata CONSOLE
   console:
     containerDebug:  

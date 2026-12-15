@@ -2,8 +2,54 @@ apiVersion: v1
 entries:
   workload-automation-prod:
   - apiVersion: v2
+    appVersion: 10.2.9.00
+    created: "2026-12-15T11:15:47.927556+01:00"
+    dependencies:
+    - alias: waserver
+      condition: waserver.enableServer
+      name: wa-server-prod
+      repository: ""
+      version: 10.2.9
+    - alias: waconsole
+      condition: waconsole.enableConsole
+      name: wa-console-prod
+      repository: ""
+      version: 10.2.9
+    - alias: waagent
+      condition: waagent.enableAgent
+      name: wa-dyn-agent-prod
+      repository: ""
+      version: 10.2.9
+    - alias: wafileproxy
+      condition: wafileproxy.enableFileProxy
+      name: wa-fileproxy-prod
+      repository: ""
+      version: 10.2.9
+    - alias: waaida
+      condition: waaida.enableAIDA
+      name: wa-aida-prod
+      repository: ""
+      version: 1.0.2
+    description: Helm chart for configuring IBM Workload Automation.
+    digest: f6cd2617a82cd80ef93979585c22f25d160e6c199528b0c81325c47fabf9f9b2
+    keywords:
+    - Commercial
+    - amd64
+    - Workload Scheduler
+    - Workload Automation
+    - Automation
+    - DevOps
+    - ICP
+    kubeVersion: '>=1.14.0 || >=1.14.0-0'
+    maintainers:
+    - name: IBM Workload Automation
+    name: workload-automation-prod
+    urls:
+    - workload-automation-prod-10.2.9.tgz
+    version: 10.2.9
+  - apiVersion: v2
     appVersion: 10.2.8.00
-    created: "2026-07-28T17:34:07.801075+02:00"
+    created: "2026-12-15T11:15:47.920367+01:00"
     dependencies:
     - alias: waserver
       condition: waserver.enableServer
@@ -31,7 +77,7 @@ entries:
       repository: ""
       version: 1.0.2
     description: Helm chart for configuring IBM Workload Automation.
-    digest: f6e06015feeace906fcde46f55af9662de5f4fd8de7dab98c103a01fd8c4db66
+    digest: 0aba8727b246dc07413f5e4af7aa068656f233f5871ad76a13b1a00b35400c25
     keywords:
     - Commercial
     - amd64
@@ -49,7 +95,7 @@ entries:
     version: 10.2.8
   - apiVersion: v2
     appVersion: 10.2.7.00
-    created: "2026-07-28T17:34:07.790783+02:00"
+    created: "2026-12-15T11:15:47.913285+01:00"
     dependencies:
     - alias: waserver
       condition: waserver.enableServer
@@ -95,7 +141,7 @@ entries:
     version: 10.2.7
   - apiVersion: v2
     appVersion: 10.2.6.00
-    created: "2026-07-28T17:34:07.783994+02:00"
+    created: "2026-12-15T11:15:47.905908+01:00"
     dependencies:
     - alias: waserver
       condition: waserver.enableServer
@@ -141,7 +187,7 @@ entries:
     version: 10.2.6
   - apiVersion: v2
     appVersion: 10.2.5.00
-    created: "2026-07-28T17:34:07.775698+02:00"
+    created: "2026-12-15T11:15:47.898701+01:00"
     dependencies:
     - alias: waserver
       condition: waserver.enableServer
@@ -187,7 +233,7 @@ entries:
     version: 10.2.5
   - apiVersion: v2
     appVersion: 10.2.4.00
-    created: "2026-07-28T17:34:07.768962+02:00"
+    created: "2026-12-15T11:15:47.891671+01:00"
     dependencies:
     - alias: waserver
       condition: waserver.enableServer
@@ -233,7 +279,7 @@ entries:
     version: 10.2.4
   - apiVersion: v2
     appVersion: 10.2.3.00
-    created: "2026-07-28T17:34:07.762282+02:00"
+    created: "2026-12-15T11:15:47.883725+01:00"
     dependencies:
     - alias: waserver
       condition: waserver.enableServer
@@ -279,7 +325,7 @@ entries:
     version: 10.2.3
   - apiVersion: v2
     appVersion: 10.2.2.00
-    created: "2026-07-28T17:34:07.755373+02:00"
+    created: "2026-12-15T11:15:47.8756+01:00"
     dependencies:
     - alias: waserver
       condition: waserver.enableServer
@@ -325,7 +371,7 @@ entries:
     version: 10.2.2
   - apiVersion: v2
     appVersion: 10.2.1.00
-    created: "2026-07-28T17:34:07.747785+02:00"
+    created: "2026-12-15T11:15:47.867651+01:00"
     dependencies:
     - alias: waserver
       condition: waserver.enableServer
@@ -371,7 +417,7 @@ entries:
     version: 10.2.1
   - apiVersion: v2
     appVersion: 10.1.0.05
-    created: "2026-07-28T17:34:07.741315+02:00"
+    created: "2026-12-15T11:15:47.859576+01:00"
     dependencies:
     - alias: waserver
       condition: waserver.enableServer
@@ -417,7 +463,7 @@ entries:
     version: 10.1.5
   - apiVersion: v2
     appVersion: 10.1.0.04
-    created: "2026-07-28T17:34:07.734531+02:00"
+    created: "2026-12-15T11:15:47.852413+01:00"
     dependencies:
     - alias: waserver
       condition: waserver.enableServer
@@ -463,7 +509,7 @@ entries:
     version: 10.1.4
   - apiVersion: v2
     appVersion: 10.2.0.00
-    created: "2026-07-28T17:34:07.72766+02:00"
+    created: "2026-12-15T11:15:47.845259+01:00"
     dependencies:
     - alias: waserver
       condition: waserver.enableServer
@@ -509,7 +555,7 @@ entries:
     version: 1.6.6
   - apiVersion: v2
     appVersion: 10.1.0.03
-    created: "2026-07-28T17:34:07.721054+02:00"
+    created: "2026-12-15T11:15:47.836966+01:00"
     dependencies:
     - alias: waserver
       condition: waserver.enableServer
@@ -555,7 +601,7 @@ entries:
     version: 1.6.5
   - apiVersion: v2
     appVersion: 10.1.0.02
-    created: "2026-07-28T17:34:07.714613+02:00"
+    created: "2026-12-15T11:15:47.830132+01:00"
     dependencies:
     - alias: waserver
       condition: waserver.enableServer
@@ -601,7 +647,7 @@ entries:
     version: 1.6.4
   - apiVersion: v2
     appVersion: 10.1.0.01
-    created: "2026-07-28T17:34:07.70802+02:00"
+    created: "2026-12-15T11:15:47.82153+01:00"
     dependencies:
     - alias: waserver
       condition: waserver.enableServer
@@ -647,7 +693,7 @@ entries:
     version: 1.6.3
   - apiVersion: v2
     appVersion: 10.1.0.00
-    created: "2026-07-28T17:34:07.701832+02:00"
+    created: "2026-12-15T11:15:47.815107+01:00"
     dependencies:
     - alias: waserver
       condition: waserver.enableServer
@@ -693,7 +739,7 @@ entries:
     version: 1.6.2
   - apiVersion: v2
     appVersion: 10.1.0.00
-    created: "2026-07-28T17:34:07.694879+02:00"
+    created: "2026-12-15T11:15:47.808248+01:00"
     dependencies:
     - alias: waserver
       condition: waserver.enableServer
@@ -739,7 +785,7 @@ entries:
     version: 1.6.1
   - apiVersion: v2
     appVersion: 10.1.0.00
-    created: "2026-07-28T17:34:07.688558+02:00"
+    created: "2026-12-15T11:15:47.801262+01:00"
     dependencies:
     - alias: waserver
       condition: waserver.enableServer
@@ -785,7 +831,7 @@ entries:
     version: 1.6.0
   - apiVersion: v2
     appVersion: 9.5.0.05
-    created: "2026-07-28T17:34:07.682109+02:00"
+    created: "2026-12-15T11:15:47.793342+01:00"
     dependencies:
     - alias: waserver
       condition: waserver.enableServer
@@ -821,7 +867,7 @@ entries:
     version: 1.5.14
   - apiVersion: v2
     appVersion: 9.5.0.4
-    created: "2026-07-28T17:34:07.678504+02:00"
+    created: "2026-12-15T11:15:47.789227+01:00"
     dependencies:
     - alias: waserver
       condition: waserver.enableServer
@@ -857,7 +903,7 @@ entries:
     version: 1.5.12
   - apiVersion: v2
     appVersion: 9.5.0.03
-    created: "2026-07-28T17:34:07.675353+02:00"
+    created: "2026-12-15T11:15:47.784958+01:00"
     dependencies:
     - alias: waserver
       condition: waserver.enableServer
@@ -893,7 +939,7 @@ entries:
     version: 1.4.3
   - apiVersion: v2
     appVersion: 9.5.0.03
-    created: "2026-07-28T17:34:07.666765+02:00"
+    created: "2026-12-15T11:15:47.77571+01:00"
     dependencies:
     - alias: waserver
       condition: waserver.enableServer
@@ -929,7 +975,7 @@ entries:
     version: 1.4.2
   - apiVersion: v2
     appVersion: 9.5.0.03
-    created: "2026-07-28T17:34:07.657226+02:00"
+    created: "2026-12-15T11:15:47.766148+01:00"
     dependencies:
     - alias: waserver
       condition: waserver.enableServer
@@ -965,7 +1011,7 @@ entries:
     version: 1.4.1
   - apiVersion: v2
     appVersion: 9.5.0.02
-    created: "2026-07-28T17:34:07.648517+02:00"
+    created: "2026-12-15T11:15:47.757437+01:00"
     dependencies:
     - alias: waserver
       condition: waserver.enableServer
@@ -1001,7 +1047,7 @@ entries:
     version: 1.4.0
   - apiVersion: v2
     appVersion: 9.5.0.02
-    created: "2026-07-28T17:34:07.638755+02:00"
+    created: "2026-12-15T11:15:47.748885+01:00"
     dependencies:
     - alias: waserver
       condition: waserver.enableServer
@@ -1035,4 +1081,4 @@ entries:
     urls:
     - workload-automation-prod-1.1.0.tgz
     version: 1.1.0
-generated: "2026-07-28T17:34:07.627922+02:00"
+generated: "2026-12-15T11:15:47.736508+01:00"
