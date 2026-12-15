@@ -192,7 +192,7 @@ spec:
         - name: PUBLIC_HOSTNAME
           value: {{ template "waMdm.ServiceName" . }}                          
         - name: WA_SERVICE_DOMAIN
-          value: {{ $serviceName }}-h
+          value: {{ if hasKey .Values.server "serviceDomain" }}{{ .Values.server.serviceDomain | quote }}{{ else }}{{ printf "%s-h" $serviceName | quote }}{{ end }}
         - name: PUBLIC_PORT
           value: "31116" 
         {{- if or (.Values.server.routes.enabled) (eq (.Values.server.exposeServiceType | upper )  "ROUTES")  }} 

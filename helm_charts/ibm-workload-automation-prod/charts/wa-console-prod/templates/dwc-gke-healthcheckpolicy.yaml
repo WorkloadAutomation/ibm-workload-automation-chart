@@ -1,0 +1,33 @@
+{{- if and .Values.gkeHealthCheckPolicy.enabled (eq (.Values.console.exposeServiceType | upper) "GATEWAYAPI") (.Values.console.gatewayApi.enabled) }}
+####################################################################
+# Licensed Materials Property of HCL*
+# (c) Copyright HCL Technologies Ltd. 2026. All rights reserved.
+#
+# * Trademark of HCL Technologies Limited
+####################################################################
+{{- include "wa.init" (list . "waconsole") }}
+{{- $dwcServiceName := include "waDwc.ServiceName" . }}
+apiVersion: networking.gke.io/v1
+kind: HealthCheckPolicy
+metadata:
+  name: {{ $dwcServiceName | quote }}
+  labels:
+{{ include "wa.console.labels" . | indent 4 }}
+spec:
+  default:
+    checkIntervalSec: {{ .Values.gkeHealthCheckPolicy.checkIntervalSec | default 30 }}
+    config:
+      httpsHealthCheck:
+        port: {{ .Values.gkeHealthCheckPolicy.port | default 9443 }}
+        requestPath: {{ .Values.gkeHealthCheckPolicy.requestPath | default "/console/login.jsp" | quote }}
+      type: HTTPS
+    healthyThreshold: 1
+    logConfig:
+      enabled: {{ .Values.gkeHealthCheckPolicy.logEnabled }}
+    timeoutSec: {{ .Values.gkeHealthCheckPolicy.timeoutSec | default 20 }}
+    unhealthyThreshold: 2
+  targetRef:
+    group: ""
+    kind: Service
+    name: {{ $dwcServiceName | quote }}
+{{- end }}

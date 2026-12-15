@@ -25,6 +25,9 @@ spec:
   {{- end }}
   ports:
   - name: server-https
+{{- if .Values.serviceAppProtocol }}
+    appProtocol: {{ .Values.serviceAppProtocol | quote }}
+{{- end }}
     protocol: TCP
     port: 31116
     targetPort: 31116   

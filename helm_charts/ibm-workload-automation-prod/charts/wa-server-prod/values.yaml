@@ -4,13 +4,20 @@
 #
 # * Trademark of HCL Technologies Limited
 ####################################################################
+serviceAppProtocol: HTTPS
+gkeHealthCheckPolicy:
+  enabled: false
+  checkIntervalSec: 30
+  timeoutSec: 20
+  logEnabled: false
+  requestPath: /twsd/
 global:
   # set to "accept" to accept the license
   license: "not accepted"
   serviceAccountName:
   enablePrometheus: true
   customPluginImageName: 
-  pluginImageName: cp.icr.io/cp/ibm-workload-automation-plugins:10.2.8.00.20260727
+  pluginImageName: cp.icr.io/cp/ibm-workload-automation-plugins:10.2.9.00.20261204
   configPlugins:
   language: "en"
   customLabels:
@@ -19,7 +26,7 @@ global:
 replicaCount: 1
 image:
   repository: cp.icr.io/cp/ibm-workload-automation-server
-  tag: 10.2.8.00.20260727
+  tag: 10.2.9.00.20261204
   pullPolicy: Always
 licenseType: "PVU"
 runAsUser: 999

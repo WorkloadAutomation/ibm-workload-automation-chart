@@ -14,6 +14,9 @@ spec:
   type: ClusterIP
   ports:
     - port: {{ .Values.fileProxy.port }}
+{{- if .Values.serviceAppProtocol }}
+      appProtocol: {{ .Values.serviceAppProtocol | quote }}
+{{- end }}
       targetPort: {{ .Values.fileProxy.port }}
       protocol: TCP
       name: https

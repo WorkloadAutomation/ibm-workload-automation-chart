@@ -29,6 +29,9 @@ spec:
   {{- end }}
   ports:
   - name: console-https-lb
+{{- if .Values.serviceAppProtocol }}
+    appProtocol: {{ .Values.serviceAppProtocol | quote }}
+{{- end }}
     protocol: TCP
     port: {{ .Values.servicePort | default 9443 }}
     targetPort: 9443

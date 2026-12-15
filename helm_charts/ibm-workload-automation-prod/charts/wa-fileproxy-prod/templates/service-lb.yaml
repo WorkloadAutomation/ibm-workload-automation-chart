@@ -25,6 +25,9 @@ spec:
   {{- end }}
   ports:
   - name: fileproxy-https-lb
+{{- if .Values.serviceAppProtocol }}
+    appProtocol: {{ .Values.serviceAppProtocol | quote }}
+{{- end }}
     protocol: TCP
     port: {{ .Values.fileProxy.port }}
     targetPort: {{ .Values.fileProxy.port }}

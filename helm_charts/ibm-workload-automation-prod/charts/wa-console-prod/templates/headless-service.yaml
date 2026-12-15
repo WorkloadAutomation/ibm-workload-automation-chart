@@ -22,6 +22,9 @@ spec:
   clusterIP: None
   ports:
   - name: dwc-port
+{{- if .Values.serviceAppProtocol }}
+    appProtocol: {{ .Values.serviceAppProtocol | quote }}
+{{- end }}
     protocol: TCP
     port: 9443
     targetPort: 9443   

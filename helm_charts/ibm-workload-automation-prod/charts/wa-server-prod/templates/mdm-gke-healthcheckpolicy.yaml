@@ -1,0 +1,33 @@
+{{- if and .Values.gkeHealthCheckPolicy.enabled (eq (.Values.server.exposeServiceType | upper) "GATEWAYAPI") (.Values.server.gatewayApi.enabled) }}
+####################################################################
+# Licensed Materials Property of HCL*
+# (c) Copyright HCL Technologies Ltd. 2026. All rights reserved.
+#
+# * Trademark of HCL Technologies Limited
+####################################################################
+{{- include "wa.init" (list . "waserver") }}
+{{- $mdmServiceName := include "waMdm.ServiceName" . }}
+apiVersion: networking.gke.io/v1
+kind: HealthCheckPolicy
+metadata:
+  name: {{ $mdmServiceName | quote }}
+  labels:
+{{ include "wa.server.labels" . | indent 4 }}
+spec:
+  default:
+    checkIntervalSec: {{ .Values.gkeHealthCheckPolicy.checkIntervalSec | default 30 }}
+    config:
+      httpsHealthCheck:
+        port: 31116
+        requestPath: {{ .Values.gkeHealthCheckPolicy.requestPath | default "/twsd/" | quote }}
+      type: HTTPS
+    healthyThreshold: 1
+    logConfig:
+      enabled: {{ .Values.gkeHealthCheckPolicy.logEnabled }}
+    timeoutSec: {{ .Values.gkeHealthCheckPolicy.timeoutSec | default 20 }}
+    unhealthyThreshold: 2
+  targetRef:
+    group: ""
+    kind: Service
+    name: {{ $mdmServiceName | quote }}
+{{- end }}
