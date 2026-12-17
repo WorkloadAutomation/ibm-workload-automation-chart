@@ -18,7 +18,7 @@ spec:
   - name: ita-port
     protocol: TCP
     port: 31118
-    targetPort: 3118
+    targetPort: 31118
   selector:
     app.kubernetes.io/name: "{{ include "wa.appName" . }}"
     app.kubernetes.io/instance: "{{ .Release.Name }}" 
